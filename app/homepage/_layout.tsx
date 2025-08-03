@@ -58,6 +58,7 @@ const styles = StyleSheet.create({
     height: "100%",
     backgroundColor: "#1e1e1e",
     display: "flex",
+    fontFamily: "Inter-Regular",
     justifyContent: "center",
   },
 });
