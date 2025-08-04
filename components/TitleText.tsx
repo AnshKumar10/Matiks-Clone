@@ -1,13 +1,13 @@
-import { StyleSheet, Text } from "react-native";
+import { Text } from "react-native";
 
-export default function TitleText({ text = "DAILY CHALLENGES" }) {
-  return <Text style={styles.text}>{text}</Text>;
+export default function TitleText({
+  text = "DAILY CHALLENGES",
+  className = "",
+}: {
+  text?: string;
+  className?: string;
+}) {
+  return (
+    <Text className={`font-[Montserrat-Semibold] ${className}`}>{text}</Text>
+  );
 }
-
-const styles = StyleSheet.create({
-  text: {
-    fontSize: 10,
-    margin: 10,
-    color: "#6d6d6d",
-  },
-});

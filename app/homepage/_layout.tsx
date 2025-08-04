@@ -1,19 +1,27 @@
 import { Tabs } from "expo-router";
 import React from "react";
-import { Platform, StyleSheet, View } from "react-native";
+import { Platform, SafeAreaView } from "react-native";
 
 import { HapticTab } from "@/components/HapticTab";
 import HomepageHeader from "@/components/HomepageHeader";
-import { IconSymbol } from "@/components/ui/IconSymbol";
 import TabBarBackground from "@/components/ui/TabBarBackground";
 import { Colors } from "@/constants/Colors";
 import { useColorScheme } from "@/hooks/useColorScheme";
+import { Ionicons } from "@expo/vector-icons";
+
+const tabs = [
+  { name: "Arena", fileName: "index", icon: "flag" },
+  { name: "Puzzle", fileName: "puzzle", icon: "extension-puzzle" },
+  { name: "Compete", fileName: "compete", icon: "trophy" },
+  { name: "Nets", fileName: "nets", icon: "barbell-sharp" },
+  { name: "More", fileName: "more", icon: "menu-sharp" },
+];
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView className="flex-1 justify-center bg-background">
       <HomepageHeader />
       <Tabs
         screenOptions={{
@@ -23,42 +31,36 @@ export default function TabLayout() {
           tabBarBackground: TabBarBackground,
           tabBarStyle: Platform.select({
             ios: {
-              // Use a transparent background on iOS to show the blur effect
               position: "absolute",
             },
-            default: {},
+            default: {
+              backgroundColor: "#292929",
+              border: "none",
+              height: 60,
+              flexDirection: "column",
+            },
           }),
         }}
       >
-        <Tabs.Screen
-          name="index"
-          options={{
-            title: "Arena",
-            tabBarIcon: ({ color }) => (
-              <IconSymbol size={28} name="house.fill" color={color} />
-            ),
-          }}
-        />
-        <Tabs.Screen
-          name="puzzle"
-          options={{
-            title: "Puzzle",
-            tabBarIcon: ({ color }) => (
-              <IconSymbol size={28} name="house.fill" color={color} />
-            ),
-          }}
-        />
+        {tabs.map((tab) => (
+          <Tabs.Screen
+            key={tab.name}
+            name={tab.fileName}
+            options={{
+              title: tab.name,
+              tabBarIcon: ({ focused }) => (
+                <Ionicons
+                  name={tab.icon}
+                  size={20}
+                  color={
+                    focused ? Colors[colorScheme ?? "light"].tint : "#818181"
+                  }
+                />
+              ),
+            }}
+          />
+        ))}
       </Tabs>
-    </View>
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    height: "100%",
-    backgroundColor: "#1e1e1e",
-    display: "flex",
-    fontFamily: "Inter-Regular",
-    justifyContent: "center",
-  },
-});

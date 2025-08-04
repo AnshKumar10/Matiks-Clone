@@ -1,97 +1,81 @@
+import TitleText from "@/components/TitleText";
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, Text, View } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { useState } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
 
 export default function MathDuelsChallengeCard({
-  icon = "play",
   title = "DAILY PUZZLE",
+  isLocked = true,
   subheading = "Sunday, Aug 3",
   tags = ["Speed", "Pvp"],
 }) {
+  const [pressed, setPressed] = useState(false);
+
   return (
-    <View style={styles.container}>
-      <View>
-        <Text
-          style={{
-            color: "white",
-            fontSize: 12,
-          }}
-        >
-          {title}
-        </Text>
-        <Text
-          style={{
-            color: "#7d7b7e",
-            fontSize: 10,
-            marginTop: 4,
-          }}
-        >
-          {subheading}
-        </Text>
-        <View
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            marginTop: 10,
-          }}
-        >
-          {tags.map((tag) => {
-            return (
+    <LinearGradient
+      colors={
+        isLocked
+          ? ["#1c1c1c", "#232323", "#1c1c1c"]
+          : ["#2a2a2a", "#232323", "#1b1b1b"]
+      }
+      className="rounded-2xl m-1.5"
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+    >
+      <View className="flex-row justify-between items-center border border-[#3a3c39] p-3 rounded-2xl">
+        <View>
+          <TitleText text={title} className="text-white text-sm" />
+          <TitleText
+            text={subheading}
+            className="text-[#7d7b7e] text-xs mt-1"
+          />
+
+          <View className="flex-row mt-2 space-x-1">
+            {tags.map((tag) => (
               <View
                 key={tag}
-                style={{
-                  display: "flex",
-                  flexDirection: "row",
-                  borderWidth: 1,
-                  borderRadius: 20,
-                  backgroundColor: "#292929",
-                  paddingRight: 10,
-                  paddingLeft: 10,
-                  paddingTop: 4,
-                  paddingBottom: 4,
-                }}
+                className="flex-row rounded-full px-2 py-1 bg-[#292929]"
               >
-                <Text
-                  style={{
-                    color: "white",
-                    fontSize: 8,
-                  }}
-                >
-                  {tag}
-                </Text>
+                <TitleText text={tag} className="text-[#717171] text-[10px]" />
               </View>
-            );
-          })}
+            ))}
+          </View>
         </View>
+
+        <Pressable
+          onPressIn={() => setPressed(true)}
+          onPressOut={() => setPressed(false)}
+          style={[
+            styles.base,
+            pressed && !isLocked ? styles.pressed : styles.notPressed,
+          ]}
+        >
+          <Ionicons
+            name={isLocked ? "lock-closed" : "play"}
+            size={18}
+            color={isLocked ? "#4c4e4bff" : "#a9f99d"}
+          />
+        </Pressable>
       </View>
-      <View style={styles.iconContainer}>
-        <Ionicons name={icon} size={20} color="#a9f99d" />
-      </View>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    borderWidth: 1,
-    borderColor: "#22525",
-    margin: 10,
-    padding: 16,
-    borderRadius: 20,
-    display: "flex",
-    alignItems: "center",
-    gap: 10,
-    justifyContent: "space-between",
-    flexDirection: "row",
-    width: "auto",
-  },
-  iconContainer: {
-    backgroundColor: "#3c3640",
-    padding: 10,
-    borderRadius: 4,
-    borderColor: "#595b57ff",
+  base: {
+    backgroundColor: "#292929",
+    padding: 8,
+    borderRadius: 8,
     borderTopWidth: 1,
-    borderBottomWidth: 5,
     borderLeftWidth: 1,
     borderRightWidth: 1,
+    borderColor: "#3A3A3A",
+  },
+  notPressed: {
+    borderBottomWidth: 5,
+  },
+  pressed: {
+    borderBottomWidth: 0,
   },
 });

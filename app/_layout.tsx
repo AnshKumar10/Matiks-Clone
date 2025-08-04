@@ -1,21 +1,23 @@
 import {
-  Inter_400Regular,
-  Inter_600SemiBold,
+  Montserrat_400Regular,
+  Montserrat_600SemiBold,
   useFonts,
-} from "@expo-google-fonts/inter";
+} from "@expo-google-fonts/montserrat";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import "react-native-reanimated";
 
+import "@/global.css";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [loaded] = useFonts({
-    "Inter-Black": Inter_600SemiBold,
-    "Inter-Regular": Inter_400Regular,
+    "Montserrat-Regular": Montserrat_400Regular,
+    "Montserrat-SemiBold": Montserrat_600SemiBold,
   });
 
   useEffect(() => {
@@ -27,7 +29,11 @@ export default function RootLayout() {
   }
 
   return (
-    <>
+    <SafeAreaView
+      style={{
+        flex: 1,
+      }}
+    >
       <Stack
         screenOptions={{
           headerShown: false,
@@ -37,6 +43,6 @@ export default function RootLayout() {
         <Stack.Screen name="+not-found" />
       </Stack>
       <StatusBar style="auto" />
-    </>
+    </SafeAreaView>
   );
 }

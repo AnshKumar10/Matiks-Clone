@@ -1,52 +1,19 @@
+import Avatar from "@/components/Avatar";
+import Badge from "@/components/Badge";
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, View } from "react-native";
-import Avatar from "./Avatar";
-import Badge from "./Badge";
+import { View } from "react-native";
 
 export default function HomepageHeader() {
   return (
-    <View style={styles.container}>
+    <View className="flex-row justify-between items-center px-4 py-4">
       <Avatar />
-      <View style={styles.badgeContainer}>
+      <View className="flex-row items-center space-x-2.5">
         <Badge count="0" />
         <Badge icon="infinite" />
-        <View style={styles.notification}>
-          <Ionicons
-            style={styles.notificationIcon}
-            name="notifications"
-            size={16}
-            color="white"
-          />
+        <View className="border border-white p-2 rounded-full justify-center items-center">
+          <Ionicons name="notifications" size={16} color="white" />
         </View>
       </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignContent: "center",
-    padding: 16,
-  },
-  badgeContainer: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignContent: "center",
-    gap: 10,
-  },
-  notification: {
-    borderWidth: 1,
-    borderColor: "white",
-    padding: 10,
-    height: "auto",
-    display: "flex",
-    alignContent: "center",
-    justifyContent: "center",
-    borderRadius: "100%",
-  },
-  notificationIcon: {},
-});

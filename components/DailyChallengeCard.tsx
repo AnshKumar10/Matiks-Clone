@@ -1,5 +1,7 @@
+import TitleText from "@/components/TitleText";
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, Text, View } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { View } from "react-native";
 
 export default function DailyChallengeCard({
   icon = "extension-puzzle",
@@ -7,47 +9,24 @@ export default function DailyChallengeCard({
   date = "Sunday, Aug 3",
 }) {
   return (
-    <View style={styles.container}>
-      <View style={styles.iconContainer}>
-        <Ionicons name={icon} size={20} color="white" />
+    <LinearGradient
+      colors={["#1b1b1b", "#232323", "#2a2a2a"]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      className="rounded-2xl"
+    >
+      <View className="flex-row items-center border border-[#292929] rounded-2xl ml-2 p-3 min-w-72 space-x-2.5">
+        <View className="bg-[#3c3640] p-2.5 rounded-xl">
+          <Ionicons name={icon} size={20} color="white" />
+        </View>
+        <View>
+          <TitleText
+            text={title}
+            className="text-white font-semibold text-xs"
+          />
+          <TitleText text={date} className="text-[#7d7b7e] text-xs mt-1" />
+        </View>
       </View>
-      <View>
-        <Text
-          style={{
-            color: "white",
-            fontSize: 12,
-          }}
-        >
-          {title}
-        </Text>
-        <Text
-          style={{
-            color: "#7d7b7e",
-            fontSize: 10,
-          }}
-        >
-          {date}
-        </Text>
-      </View>
-    </View>
+    </LinearGradient>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    borderWidth: 1,
-    borderColor: "#252525",
-    padding: 16,
-    borderRadius: 20,
-    display: "flex",
-    alignItems: "center",
-    gap: 10,
-    flexDirection: "row",
-    width: "auto",
-  },
-  iconContainer: {
-    backgroundColor: "#3c3640",
-    padding: 10,
-    borderRadius: 10,
-  },
-});

@@ -2,77 +2,88 @@ import DailyChallengeCard from "@/components/DailyChallengeCard";
 import MathDuelsChallengeCard from "@/components/MathDuelsChallengeCard";
 import TitleText from "@/components/TitleText";
 import { Image } from "expo-image";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, View } from "react-native";
 
 const puzzles = [
   {
-    icon: "play",
-    title: "Quick Duels",
+    isLocked: false,
+    title: "QUICK DUELS",
     subheading: "Math duel",
     tags: ["Speed Matters", "PvP", "Rated"],
   },
   {
-    icon: "lock",
-    title: "Fast Fingers",
+    title: "FAST FINGERS",
     subheading: "Fastest Fingers First",
     tags: ["Speed Matters", "PvP", "Rated"],
   },
   {
-    icon: "lock",
-    title: "Ability Duels",
+    title: "ABILITY DUELS",
     subheading: "Basic Maths beyond DMAS",
     tags: ["LCM, HCF", "Prime Factor", "Sum of Squares"],
   },
   {
-    icon: "lock",
-    title: "Group Play",
+    title: "GROUP PLAY",
     subheading: "Play with group of mathletes",
     tags: ["Speed Matters", "Group PvP"],
   },
 ];
 
+const dailyChallenges = [
+  {
+    icon: "extension-puzzle",
+    title: "DAILY PUZZLE",
+    date: "Sunday, Aug 3",
+  },
+  {
+    icon: "bulb-outline",
+    title: "BRAIN TEASER",
+    date: "Monday, Aug 4",
+  },
+  {
+    icon: "trophy-outline",
+    title: "WEEKLY CHALLENGE",
+    date: "Tuesday, Aug 5",
+  },
+];
+
 export default function Arena() {
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView
+      showsHorizontalScrollIndicator={false}
+      className="flex-1 bg-[#1e1e1e]"
+    >
       <Image
-        style={{
-          height: 90,
-        }}
+        className="h-[85px]"
         source={require("@/assets/images/banner-image.png")}
       />
-      <View
-        style={{
-          margin: 10,
-        }}
-      >
-        <TitleText />
-        <DailyChallengeCard />
-      </View>
-      <View
-        style={{
-          margin: 10,
-        }}
-      >
-        <TitleText text="EXPLORE MATH DUELS" />
-        {puzzles.map((puzzle) => {
-          return (
-            <MathDuelsChallengeCard
-              key={puzzle.title}
-              title={puzzle.title}
-              subheading={puzzle.subheading}
-              tags={puzzle.tags}
+      <View className="m-4">
+        <TitleText className="text-white text-[10px] opacity-30 mb-2 mx-2" />
+        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          {dailyChallenges.map((challenge) => (
+            <DailyChallengeCard
+              key={challenge.title}
+              date={challenge.date}
+              icon={challenge.icon}
+              title={challenge.title}
             />
-          );
-        })}
+          ))}
+        </ScrollView>
+      </View>
+      <View className="m-2.5">
+        <TitleText
+          text="EXPLORE MATH DUELS"
+          className="text-white text-[10px] opacity-30 mb-2 mx-2"
+        />
+        {puzzles.map((puzzle) => (
+          <MathDuelsChallengeCard
+            key={puzzle.title}
+            title={puzzle.title}
+            subheading={puzzle.subheading}
+            tags={puzzle.tags}
+            isLocked={puzzle.isLocked}
+          />
+        ))}
       </View>
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    height: "100%",
-    backgroundColor: "#1e1e1e",
-    fontFamily: "Inter-Regular",
-  },
-});
