@@ -33,16 +33,19 @@ const dailyChallenges = [
     icon: "extension-puzzle",
     title: "DAILY PUZZLE",
     date: "Sunday, Aug 3",
+    route: "",
   },
   {
     icon: "bulb-outline",
     title: "BRAIN TEASER",
     date: "Monday, Aug 4",
+    route: "/daily-challenges/instructions",
   },
   {
     icon: "trophy-outline",
     title: "WEEKLY CHALLENGE",
     date: "Tuesday, Aug 5",
+    route: "",
   },
 ];
 
@@ -65,6 +68,7 @@ export default function Arena() {
               date={challenge.date}
               icon={challenge.icon}
               title={challenge.title}
+              route={challenge.route}
             />
           ))}
         </ScrollView>

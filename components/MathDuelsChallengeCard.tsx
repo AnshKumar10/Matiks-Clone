@@ -1,8 +1,7 @@
 import TitleText from "@/components/TitleText";
-import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { View } from "react-native";
+import PressableButton from "./PressableButton";
 
 export default function MathDuelsChallengeCard({
   title = "DAILY PUZZLE",
@@ -10,8 +9,6 @@ export default function MathDuelsChallengeCard({
   subheading = "Sunday, Aug 3",
   tags = ["Speed", "Pvp"],
 }) {
-  const [pressed, setPressed] = useState(false);
-
   return (
     <LinearGradient
       colors={
@@ -43,39 +40,8 @@ export default function MathDuelsChallengeCard({
           </View>
         </View>
 
-        <Pressable
-          onPressIn={() => setPressed(true)}
-          onPressOut={() => setPressed(false)}
-          style={[
-            styles.base,
-            pressed && !isLocked ? styles.pressed : styles.notPressed,
-          ]}
-        >
-          <Ionicons
-            name={isLocked ? "lock-closed" : "play"}
-            size={18}
-            color={isLocked ? "#4c4e4bff" : "#a9f99d"}
-          />
-        </Pressable>
+        <PressableButton isPressable={isLocked} />
       </View>
     </LinearGradient>
   );
 }
-
-const styles = StyleSheet.create({
-  base: {
-    backgroundColor: "#292929",
-    padding: 8,
-    borderRadius: 8,
-    borderTopWidth: 1,
-    borderLeftWidth: 1,
-    borderRightWidth: 1,
-    borderColor: "#3A3A3A",
-  },
-  notPressed: {
-    borderBottomWidth: 5,
-  },
-  pressed: {
-    borderBottomWidth: 0,
-  },
-});

@@ -8,6 +8,8 @@ export default function TitleText({
   className?: string;
 }) {
   return (
-    <Text className={`font-[Montserrat-Semibold] ${className}`}>{text}</Text>
+    <Text className={`font-[Montserrat-Semibold] text-white ${className}`}>
+      {text}
+    </Text>
   );
 }
