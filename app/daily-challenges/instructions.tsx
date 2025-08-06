@@ -61,6 +61,7 @@ export default function Instructions() {
       <View>
         <View className="flex-row gap-4 items-center my-5">
           <PressableButton
+            onPress={() => navigate("/homepage")}
             isPressable={true}
             icon="arrow-back"
             color="#bababa"

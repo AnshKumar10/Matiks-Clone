@@ -6,8 +6,7 @@ import { ScrollView, View } from "react-native";
 
 const puzzles = [
   {
-    isLocked: false,
-    title: "QUICK DUELS",
+    title: "ONLINE DUELS",
     subheading: "Math duel",
     tags: ["Speed Matters", "PvP", "Rated"],
   },

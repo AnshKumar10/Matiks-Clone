@@ -6,12 +6,18 @@ export default function PressableButton({
   isPressable = true,
   icon = "play",
   color = "#a9f99d",
+  onPress = () => {},
 }) {
   const [pressed, setPressed] = useState(false);
 
+  const handlePressIn = () => {
+    setPressed(true);
+    onPress();
+  };
+
   return (
     <Pressable
-      onPressIn={() => setPressed(true)}
+      onPressIn={handlePressIn}
       onPressOut={() => setPressed(false)}
       style={[
         styles.base,
