@@ -3,7 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 import React, { useEffect, useState } from "react";
 import { View } from "react-native";
 
-export default function Timer() {
+export default function Timer({ isOnlineDuel = false }) {
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
 
   useEffect(() => {
@@ -25,14 +25,16 @@ export default function Timer() {
   };
 
   return (
-    <View>
-      <View className="flex-row gap-2 justify-center items-center">
-        <Ionicons className="text-white" name="stopwatch" size={20} />
-        <TitleText
-          className="text-white text-base"
-          text={formatTime(elapsedSeconds)}
-        />
-      </View>
+    <View className="flex-row gap-2 justify-center items-center">
+      <Ionicons
+        className={isOnlineDuel ? "text-[#00d9ff]" : "text-white"}
+        name="stopwatch"
+        size={16}
+      />
+      <TitleText
+        className={`${isOnlineDuel ? "text-[#00d9ff] text-xs" : "text-white text-base"}`}
+        text={formatTime(elapsedSeconds)}
+      />
     </View>
   );
 }

@@ -8,21 +8,25 @@ const puzzles = [
   {
     title: "ONLINE DUELS",
     subheading: "Math duel",
+    route: "/online-duels/instructions",
     tags: ["Speed Matters", "PvP", "Rated"],
   },
   {
     title: "FAST FINGERS",
     subheading: "Fastest Fingers First",
+    route: "",
     tags: ["Speed Matters", "PvP", "Rated"],
   },
   {
     title: "ABILITY DUELS",
     subheading: "Basic Maths beyond DMAS",
+    route: "",
     tags: ["LCM, HCF", "Prime Factor", "Sum of Squares"],
   },
   {
     title: "GROUP PLAY",
     subheading: "Play with group of mathletes",
+    route: "",
     tags: ["Speed Matters", "Group PvP"],
   },
 ];
@@ -83,7 +87,7 @@ export default function Arena() {
             title={puzzle.title}
             subheading={puzzle.subheading}
             tags={puzzle.tags}
-            isLocked={puzzle.isLocked}
+            route={puzzle.route}
           />
         ))}
       </View>

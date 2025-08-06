@@ -1,11 +1,13 @@
 import TitleText from "@/components/TitleText";
 import { LinearGradient } from "expo-linear-gradient";
+import { navigate } from "expo-router/build/global-state/routing";
 import { View } from "react-native";
 import PressableButton from "./PressableButton";
 
 export default function MathDuelsChallengeCard({
   title = "DAILY PUZZLE",
   isLocked = true,
+  route = "",
   subheading = "Sunday, Aug 3",
   tags = ["Speed", "Pvp"],
 }) {
@@ -40,7 +42,10 @@ export default function MathDuelsChallengeCard({
           </View>
         </View>
 
-        <PressableButton isPressable={isLocked} />
+        <PressableButton
+          onPress={() => navigate(route)}
+          isPressable={isLocked}
+        />
       </View>
     </LinearGradient>
   );

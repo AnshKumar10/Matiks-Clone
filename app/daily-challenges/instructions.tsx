@@ -47,7 +47,7 @@ export default function Instructions() {
   };
 
   useEffect(() => {
-    if (timer === 0) navigate("/daily-challenges/play");
+    if (timer === 0) navigate("/play");
   }, [timer]);
 
   const handleStopChallenge = () => {

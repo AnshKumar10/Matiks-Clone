@@ -1,11 +1,15 @@
+import TitleText from "@/components/TitleText";
 import { Ionicons } from "@expo/vector-icons";
-import React, { useState } from "react";
-import { Pressable, StyleSheet } from "react-native";
+import { useState } from "react";
+import { Pressable, View } from "react-native";
 
 export default function PressableButton({
   isPressable = true,
   icon = "play",
+  text = "",
   color = "#a9f99d",
+  className = "",
+  textStyle = "",
   onPress = () => {},
 }) {
   const [pressed, setPressed] = useState(false);
@@ -15,38 +19,29 @@ export default function PressableButton({
     onPress();
   };
 
+  const baseClasses =
+    "bg-[#292929] rounded-md border border-t border-l border-r border-[#3A3A3A] p-2";
+
+  const pressedClass = pressed && isPressable ? "border-b-0" : "border-b-[5px]";
+
   return (
     <Pressable
       onPressIn={handlePressIn}
       onPressOut={() => setPressed(false)}
-      style={[
-        styles.base,
-        pressed && isPressable ? styles.pressed : styles.notPressed,
-      ]}
+      className={`${baseClasses} ${pressedClass} ${className}`}
     >
-      <Ionicons
-        name={!isPressable ? "lock-closed" : icon}
-        size={18}
-        color={!isPressable ? "#4c4e4bff" : color}
-      />
+      <View className="flex-row justify-center items-center space-x-2">
+        {icon && (
+          <Ionicons
+            name={!isPressable ? "lock-closed" : icon}
+            size={18}
+            color={!isPressable ? "#4c4e4b" : color}
+          />
+        )}
+        {text && (
+          <TitleText className={`text-[12px] ${textStyle}`} text={text} />
+        )}
+      </View>
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  base: {
-    backgroundColor: "#292929",
-    padding: 8,
-    borderRadius: 8,
-    borderTopWidth: 1,
-    borderLeftWidth: 1,
-    borderRightWidth: 1,
-    borderColor: "#3A3A3A",
-  },
-  notPressed: {
-    borderBottomWidth: 5,
-  },
-  pressed: {
-    borderBottomWidth: 0,
-  },
-});
